@@ -189,9 +189,9 @@ customers upsert --external-id <id>|--id <uuid> [--name "N"] [--domains "csv"] [
 
 customer-needs list [--customer "idOrName"] [--project "Name"] [--limit N]
 customer-needs get <id>
-customer-needs create --body "md" (--customer <idOrName>|--customer-external-id <id>) (--issue ENG-X|--project "Name") [--priority 0|1] [--attachment <id>|--attachment-url <url>]   # Linear API: priority is 0 or 1 only (not 0-4 like issues)
+customer-needs create --body "md" (--customer <idOrName>|--customer-external-id <id>) --issue ENG-X [--priority 0|1] [--attachment <id>|--attachment-url <url>]   # Linear API: priority is 0 or 1 only (not 0-4 like issues)
 customer-needs from-attachment <attachmentId>
-customer-needs update <id> [--body "md"] [--customer "X"] [--issue ENG-X|--project "Name"] [--priority 0-4]
+customer-needs update <id> [--body "md"] [--customer "X"] [--issue ENG-X] [--priority 0-4]
 customer-needs archive <id> --yes
 
 # Templates (v2.2)
