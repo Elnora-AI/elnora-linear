@@ -124,12 +124,11 @@ export function setupCustomerNeedsCommand(program: Command): void {
 
 	needs
 		.command("create")
-		.description("Create a customer need (must be linked to an issue or project)")
+		.description("Create a customer need (must be linked to an issue)")
 		.requiredOption("--body <markdown>", "Need body (markdown)")
 		.option("--customer <idOrName>", "Customer (UUID, externalId, or exact name)")
 		.option("--customer-external-id <id>", "Customer external ID (alternative to --customer)")
 		.option("--issue <id>", "Link to issue (ENG-123 or UUID)")
-		.option("--project <name>", "Link to project (name or UUID)")
 		.option(
 			"--priority <0-1>",
 			"Importance: 0 = Not important, 1 = Important (CustomerNeed priority, not Issue priority)",
@@ -138,11 +137,8 @@ export function setupCustomerNeedsCommand(program: Command): void {
 		.option("--attachment-url <url>", "URL to create an attachment from")
 		.action(
 			handleAsyncCommand(async (opts: Record<string, string>) => {
-				if (!opts.issue && !opts.project) {
-					throw new ValidationError("Customer needs must link to an issue or a project — pass --issue or --project.");
-				}
-				if (opts.issue && opts.project) {
-					throw new ValidationError("Pass only one of --issue or --project, not both.");
+				if (!opts.issue) {
+					throw new ValidationError("Customer needs must link to an issue — pass --issue.");
 				}
 				const client = await getClient();
 				const input: CustomerNeedCreateInput = { body: opts.body };
@@ -155,10 +151,6 @@ export function setupCustomerNeedsCommand(program: Command): void {
 				if (opts.issue) {
 					const issue = await findIssueByIdentifier(client, opts.issue);
 					input.issueId = issue.id;
-				}
-				if (opts.project) {
-					const p = await resolveProject(client, opts.project);
-					input.projectId = p.id;
 				}
 				if (opts.priority) input.priority = parseNeedPriority(opts.priority);
 				if (opts.attachment) input.attachmentId = opts.attachment;
@@ -195,7 +187,6 @@ export function setupCustomerNeedsCommand(program: Command): void {
 		.option("--body <markdown>", "New body")
 		.option("--customer <idOrName>", "Move to a different customer")
 		.option("--issue <id>", "Move to a different issue (ENG-123 or UUID)")
-		.option("--project <name>", "Move to a different project")
 		.option("--priority <0-1>", "Importance: 0 = Not important, 1 = Important")
 		.action(
 			handleAsyncCommand(async (id: string, opts: Record<string, string>) => {
@@ -210,10 +201,6 @@ export function setupCustomerNeedsCommand(program: Command): void {
 				if (opts.issue) {
 					const issue = await findIssueByIdentifier(client, opts.issue);
 					update.issueId = issue.id;
-				}
-				if (opts.project) {
-					const p = await resolveProject(client, opts.project);
-					update.projectId = p.id;
 				}
 				requireNonEmptyUpdate(update as Record<string, unknown>);
 				const payload = await client.updateCustomerNeed(id, update as CustomerNeedUpdateInput);
