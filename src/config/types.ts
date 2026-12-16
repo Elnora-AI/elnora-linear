@@ -3,14 +3,7 @@
 // types describe the post-validation shape callers can rely on.
 
 export type ReferenceName =
-	| "teams"
-	| "projects"
-	| "users"
-	| "slack"
-	| "repos"
-	| "signal-sources"
-	| "workflows"
-	| "label-policy";
+	"teams" | "projects" | "users" | "slack" | "repos" | "signal-sources" | "workflows" | "label-policy";
 
 export const REFERENCE_NAMES: ReferenceName[] = [
 	"teams",
@@ -94,12 +87,7 @@ export interface ReposConfig extends MetaFlags {
 }
 
 export type SignalSourceType =
-	| "github_commits"
-	| "github_pr"
-	| "slack_messages"
-	| "linear_issues"
-	| "external_command"
-	| "mcp_tool";
+	"github_commits" | "github_pr" | "slack_messages" | "linear_issues" | "external_command" | "mcp_tool";
 
 export interface SignalSourceBase {
 	type: SignalSourceType;
